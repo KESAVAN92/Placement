@@ -1,0 +1,23 @@
+studentId,name,email,department,cgpa,activeBacklogs,phone,degree,skills
+STU-1001,Aarav Mehta,student1@example.test,CSE,8.7,0,+91-90000-00001,B.Tech,JavaScript;React;Node.js
+STU-1002,Ananya Rao,student2@example.test,IT,8.1,0,+91-90000-00002,B.Tech,Java;SQL;Docker
+STU-1003,Ishaan Kapoor,student3@example.test,ECE,7.4,0,+91-90000-00003,B.Tech,C++;Python;Embedded C
+STU-1004,Diya Nair,student4@example.test,EEE,9.1,0,+91-90000-00004,B.Tech,Python;TensorFlow;SQL
+STU-1005,Vivaan Shah,student5@example.test,CSE,6.8,0,+91-90000-00005,B.Tech,Java;Spring;PostgreSQL
+STU-1006,Meera Iyer,student6@example.test,IT,7.9,1,+91-90000-00006,B.Tech,React;TypeScript;Figma
+STU-1007,Arjun Reddy,student7@example.test,ECE,7.0,0,+91-90000-00007,B.Tech,C;C++;Linux
+STU-1008,Saanvi Gupta,student8@example.test,CSE,8.9,0,+91-90000-00008,B.Tech,Python;FastAPI;AWS
+STU-1009,Kabir Joshi,student9@example.test,Mechanical,7.8,0,+91-90000-00009,B.Tech,CAD;Python;MATLAB
+STU-1010,Aditi Menon,student10@example.test,IT,7.2,0,+91-90000-00010,B.Tech,JavaScript;Node.js;MongoDB
+STU-1011,Reyansh Patel,student11@example.test,CSE,7.6,2,+91-90000-00011,B.Tech,Java;Spring;Git
+STU-1012,Tara Bose,student12@example.test,ECE,8.3,0,+91-90000-00012,B.Tech,Python;IoT;C
+STU-1013,Krish Malhotra,student13@example.test,CSE,7.0,0,+91-90000-00013,B.Tech,Go;Docker;Kubernetes
+STU-1014,Anika Das,student14@example.test,IT,6.9,0,+91-90000-00014,B.Tech,React;CSS;JavaScript
+STU-1015,Dev Sethi,student15@example.test,Civil,8.0,0,+91-90000-00015,B.Tech,AutoCAD;Python;GIS
+STU-1016,Ira Kulkarni,student16@example.test,ECE,7.8,0,+91-90000-00016,B.Tech,Verilog;C++;Python
+STU-1017,Advik Chawla,student17@example.test,CSE,8.4,0,+91-90000-00017,B.Tech,TypeScript;React;GraphQL
+STU-1018,Myra Fernandes,student18@example.test,IT,7.3,0,+91-90000-00018,B.Tech,Java;SQL;Spring
+STU-1019,Atharv Bhat,student19@example.test,ECE,6.5,1,+91-90000-00019,B.Tech,C;MATLAB;PCB Design
+STU-1020,Zoya Khan,student20@example.test,CSE,9.0,0,+91-90000-00020,B.Tech,Python;PyTorch;FastAPI
+STU-1021,Invalid Email Record,not-an-email,CSE,8.0,0,+91-90000-00021,B.Tech,Java
+STU-1022,Out Of Range CGPA,student22@example.test,IT,12.0,0,+91-90000-00022,B.Tech,SQL
