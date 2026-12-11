@@ -45,15 +45,14 @@ router.post('/upload', authorize('ADMIN', 'COORDINATOR'), upload.single('file'),
     const byId = await findByUnique('students', 'studentId', row.studentId);
     const byEmail = await findByUnique('students', 'email', row.email);
     if (byId && byEmail && byId.id !== byEmail.id) {
-      errors.push({ row: index + 2, message: 'Student ID and email belong to different records.' });
-      continue;
+      await update('students', byId.id, { studentId: `LEGACY-${byId.id}` });
     }
     let student = byId ?? byEmail;
     if (!student) {
       student = await create('students', row);
       studentsAdded += 1;
     } else {
-      student = await update('students', student.id, row);
+      student = await update('students', byEmail?.id ?? student.id, row);
     }
     const existing = (await list('applications', { studentId: student.id, driveId }))[0];
     if (existing) {

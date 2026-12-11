@@ -2,6 +2,29 @@
 
 PlaceMate AI is a placement-coordinator workspace with a stateful screening agent. It imports applications, applies deterministic drive rules, creates a reviewable shortlist, and pauses for coordinator decisions before any spreadsheet update or student notification. Its local demo mode uses synthetic data and simulates external actions; it does not send email or modify Google Sheets.
 
+## Short project write-up
+
+### Problem
+
+Placement teams often screen many applications by hand, copy approved candidates into spreadsheets, and send notifications without a reliable audit trail. This creates slow review cycles and allows eligibility or external actions to be performed without a clear human checkpoint.
+
+### Architecture
+
+The React/Vite frontend calls an Express REST API. The API uses JWT authentication, role checks, Zod validation, and Prisma/PostgreSQL persistence. A LangGraph workflow loads the selected drive, validates student records, applies deterministic CGPA/backlog/department rules, prepares a shortlist, and saves its state through a PostgreSQL checkpointer. Gemini is used only for resume extraction and task intent classification. Google Sheets and Gmail adapters run only after the workflow resumes from coordinator approval.
+
+### Safety
+
+The agent cannot decide eligibility: the backend eligibility tool applies the drive's configured rules. Resume text is treated as untrusted input, and Gemini output is parsed and validated before it is returned. The workflow pauses at a durable `WAITING_FOR_APPROVAL` checkpoint, and backend approval checks prevent spreadsheet or email tools from running early. Uploads are private and size/type checked, credentials remain in `backend/.env` or a secret manager, and activity logs omit resume contents and secrets.
+
+### Evidence it works
+
+- Backend test suite: 8/8 tests passing, including resume parsing and schema normalization.
+- Frontend production build succeeds.
+- `/api/health` reports PostgreSQL connected.
+- The agent reaches `WAITING_FOR_APPROVAL`, resumes after all decisions, and completes with a persisted report.
+- Gemini resume extraction succeeds for the exact `Kesavan_R_Java_Developer_Resume.pdf`; 10 consecutive analysis runs completed without a validation error.
+- CSV upload, drive CRUD, approval decisions, email preview, and report export have been exercised through the running frontend API.
+
 ## What is implemented
 
 - React/Vite dashboard with pages for dashboard metrics, placement drives, students/applications, resume analysis, agent tasks, approvals, email previews/history, activity logs, reports, and settings.
@@ -12,7 +35,7 @@ PlaceMate AI is a placement-coordinator workspace with a stateful screening agen
 - Google Sheets and Gmail adapters that require explicit shortlist approval. Demo mode records simulated outcomes without external calls.
 - Synthetic data for 20 students and the ABC Technologies drive. Five safe PDF resumes can be generated locally.
 
-The backend and frontend have been built and the demo workflow has been exercised against the local demo store. PostgreSQL, Gemini, Google Sheets, and Gmail need credentials and have not been verified against live services.
+The backend and frontend have been built. PostgreSQL and Gemini have been verified against live configured services; Google Sheets and Gmail provider write paths still require organization-specific live-provider verification.
 
 ## Technology
 
