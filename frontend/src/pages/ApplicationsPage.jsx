@@ -57,7 +57,7 @@ export default function ApplicationsPage() {
     setImportResult(null);
     try {
       const endpoint = uploadMode === 'applications' ? '/applications/upload' : '/students/upload';
-      const { data } = await api.post(endpoint, body);
+      const { data } = await api.post(endpoint, body, { timeout: 60000 });
       setImportResult(data.data);
       setFile(null);
       event.target.reset();

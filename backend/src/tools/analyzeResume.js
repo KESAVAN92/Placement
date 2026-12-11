@@ -3,10 +3,14 @@ import { resumeDataSchema } from '../utils/schemas.js';
 import { HttpError } from '../utils/http.js';
 import { logTool } from '../services/audit.js';
 
-function parseJson(content) {
+export function parseJson(content) {
   const text = Array.isArray(content) ? content.map((item) => item.text ?? '').join('\n') : String(content);
-  const cleaned = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
-  return JSON.parse(cleaned);
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
+  const candidate = fenced?.[1] ?? text;
+  const objectStart = candidate.indexOf('{');
+  const objectEnd = candidate.lastIndexOf('}');
+  if (objectStart < 0 || objectEnd <= objectStart) throw new SyntaxError('Gemini response did not contain a JSON object.');
+  return JSON.parse(candidate.slice(objectStart, objectEnd + 1));
 }
 
 export async function analyzeResume({ text, actor, taskId = null }) {
@@ -16,7 +20,7 @@ export async function analyzeResume({ text, actor, taskId = null }) {
 
   const model = new ChatGoogleGenerativeAI({
     apiKey: process.env.GEMINI_API_KEY,
-    model: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+    model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
     temperature: 0,
     maxOutputTokens: 1800,
   });

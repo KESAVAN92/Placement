@@ -94,7 +94,7 @@ All secrets belong in `backend\.env` or your deployment secret manager, never in
 
 ### Gemini resume extraction
 
-Set `GEMINI_API_KEY` and, optionally, `GEMINI_MODEL` (defaults to `gemini-2.5-flash`). Resume PDF parsing can be used without Gemini, but structured AI analysis correctly reports an unavailable-service error until the key is configured.
+Set `GEMINI_API_KEY` and, optionally, `GEMINI_MODEL` (defaults to `gemini-3.5-flash-lite`). Resume PDF parsing can be used without Gemini, but structured AI analysis correctly reports an unavailable-service error until the key is configured.
 
 ### Google Sheets
 

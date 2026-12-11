@@ -13,8 +13,8 @@ export default function LoginPage() {
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState({
     name: '',
-    email: 'coordinator@placemate.test',
-    password: 'DemoPass2026!',
+    email: 'admin@placemate.test',
+    password: 'PlaceMateAdmin2026!',
   });
 
   function update(event) {
@@ -57,8 +57,8 @@ export default function LoginPage() {
         {!registering && (
           <div className="demo-credentials">
             <div className="demo-credentials-top"><span className="demo-chip">DEMO ACCOUNT</span><span>Safe mode · no real emails</span></div>
-            <div><span>Email</span><code>coordinator@placemate.test</code></div>
-            <div><span>Password</span><code>DemoPass2026!</code></div>
+            <div><span>Email</span><code>admin@placemate.test</code></div>
+            <div><span>Password</span><code>PlaceMateAdmin2026!</code></div>
           </div>
         )}
         <button className="auth-toggle" type="button" onClick={() => setRegistering((value) => !value)}>

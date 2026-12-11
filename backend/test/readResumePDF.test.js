@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 const demoDataDir = await mkdtemp(join(tmpdir(), 'placemate-pdf-test-'));
 process.env.DEMO_DATA_DIR = demoDataDir;
+process.env.DATABASE_URL = '';
+process.env.DEMO_MODE = 'true';
 const store = await import('../src/services/store.js');
 const { readResumePDF } = await import('../src/tools/readResumePDF.js');
 await store.initializeStore();

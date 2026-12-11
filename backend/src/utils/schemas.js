@@ -61,15 +61,42 @@ export const emailTemplateSchema = z.object({
   message: z.string().trim().min(10).max(2000),
 });
 
+const nullableText = (max) => z.preprocess(
+  (value) => typeof value === 'string' && value.trim() ? value.trim().slice(0, max) : null,
+  z.string().max(max).nullable(),
+);
+
+const nullableEmail = z.preprocess(
+  (value) => typeof value === 'string' && value.trim() ? value.trim().toLowerCase() : null,
+  z.string().email().nullable().catch(null),
+);
+
+const nullableCgpa = z.preprocess((value) => {
+  if (typeof value === 'number') return value;
+  if (typeof value !== 'string' || !value.trim()) return null;
+  const parsed = Number(value.trim());
+  return Number.isFinite(parsed) ? parsed : null;
+}, z.number().min(0).max(10).nullable());
+
+const stringList = (max, limit) => z.preprocess(
+  (value) => {
+    const items = Array.isArray(value) ? value : typeof value === 'string' && value.trim() ? [value] : [];
+    return items
+      .filter((item) => typeof item === 'string' && item.trim())
+      .map((item) => item.trim().slice(0, max));
+  },
+  z.array(z.string().min(1).max(max)).max(limit),
+);
+
 export const resumeDataSchema = z.object({
-  name: z.string().trim().max(100).nullable(),
-  email: z.string().trim().email().nullable(),
-  phone: z.string().trim().max(32).nullable(),
-  department: z.string().trim().max(80).nullable(),
-  degree: z.string().trim().max(80).nullable(),
-  cgpa: z.number().min(0).max(10).nullable(),
-  skills: z.array(z.string().trim().min(1).max(80)).max(60),
-  projects: z.array(z.string().trim().min(1).max(240)).max(30),
-  certifications: z.array(z.string().trim().min(1).max(160)).max(30),
-  experience: z.array(z.string().trim().min(1).max(240)).max(30),
+  name: nullableText(100),
+  email: nullableEmail,
+  phone: nullableText(32),
+  department: nullableText(80),
+  degree: nullableText(80),
+  cgpa: nullableCgpa,
+  skills: stringList(80, 60),
+  projects: stringList(240, 30),
+  certifications: stringList(160, 30),
+  experience: stringList(240, 30),
 });

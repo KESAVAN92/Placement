@@ -25,6 +25,7 @@ export default function DrivesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState(null);
+  const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState(blankDrive);
   const [busy, setBusy] = useState(false);
   const { user } = useAuth();
@@ -45,6 +46,7 @@ export default function DrivesPage() {
 
   function openForm(drive = null) {
     setEditing(drive);
+    setFormOpen(true);
     setForm(drive ? {
       company: drive.company,
       role: drive.role,
@@ -76,7 +78,7 @@ export default function DrivesPage() {
       if (editing) await api.put(`/drives/${editing.id}`, body);
       else await api.post('/drives', body);
       notify(editing ? 'Placement drive updated.' : 'Placement drive created.');
-      setEditing(null);
+      setFormOpen(false);
       await load();
     } catch (requestError) { notify(apiError(requestError), 'error'); }
     finally { setBusy(false); }
@@ -113,10 +115,10 @@ export default function DrivesPage() {
         )}
       </Card>
 
-      {editing !== null && (
-        <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setEditing(null); }}>
+      {formOpen && (
+        <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setFormOpen(false); }}>
           <form className="modal-card" onSubmit={save}>
-            <div className="modal-heading"><div><h2>{editing ? 'Edit placement drive' : 'Create placement drive'}</h2><p>Set the rules that every screening run will apply.</p></div><button className="icon-button" type="button" aria-label="Close dialog" onClick={() => setEditing(null)}>×</button></div>
+            <div className="modal-heading"><div><h2>{editing ? 'Edit placement drive' : 'Create placement drive'}</h2><p>Set the rules that every screening run will apply.</p></div><button className="icon-button" type="button" aria-label="Close dialog" onClick={() => setFormOpen(false)}>×</button></div>
             <div className="form-grid">
               <FormField label="Company name"><input name="company" value={form.company} onChange={updateField} required maxLength={120} /></FormField>
               <FormField label="Job role"><input name="role" value={form.role} onChange={updateField} required maxLength={120} /></FormField>
@@ -127,7 +129,7 @@ export default function DrivesPage() {
               <FormField label="Application deadline"><input name="applicationDeadline" type="date" value={form.applicationDeadline} onChange={updateField} /></FormField>
               <FormField label="Drive status"><select name="status" value={form.status} onChange={updateField}><option value="OPEN">Open</option><option value="DRAFT">Draft</option><option value="CLOSED">Closed</option></select></FormField>
             </div>
-            <div className="modal-actions"><button className="button button-quiet" type="button" onClick={() => setEditing(null)}>Cancel</button><button className="button button-primary" type="submit" disabled={busy}>{busy ? 'Saving…' : editing ? 'Save changes' : 'Create drive'}</button></div>
+            <div className="modal-actions"><button className="button button-quiet" type="button" onClick={() => setFormOpen(false)}>Cancel</button><button className="button button-primary" type="submit" disabled={busy}>{busy ? 'Saving…' : editing ? 'Save changes' : 'Create drive'}</button></div>
           </form>
         </div>
       )}

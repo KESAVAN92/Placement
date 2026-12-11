@@ -58,11 +58,11 @@ async function understandTask(state) {
   if (process.env.GEMINI_API_KEY) {
     const model = new ChatGoogleGenerativeAI({
       apiKey: process.env.GEMINI_API_KEY,
-      model: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+      model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
       temperature: 0,
       maxOutputTokens: 200,
     });
-    const intentSchema = z.object({ operation: z.literal('screen_placement_applications') });
+    const intentSchema = z.object({ operation: z.enum(['screen_placement_applications']) });
     const output = await model.withStructuredOutput(intentSchema).invoke([
       { role: 'system', content: 'Classify the coordinator request. The only allowed operation is screen_placement_applications. Never authorize external actions; a human approval gate is mandatory.' },
       { role: 'user', content: state.instruction },
